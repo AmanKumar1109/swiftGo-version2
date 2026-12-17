@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-brand-yellow: #FFC72C;
+  --color-brand-red: #DF2B2B;
+  --color-brand-red-hover: #C82323;
+  --color-brand-cream: #FBF1D4;
+  --color-brand-dark: #18120F;
+  --color-brand-muted: #5C534A;
+  --color-brand-pill: #F7F2E3;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-brand-dark);
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+/* Prevent flash of unanimated content before GSAP initializes */
+@media (prefers-reduced-motion: no-preference) {
+  [data-gsap="nav-item"],
+  [data-gsap="hero-stagger"],
+  [data-gsap="hero-pill"],
+  [data-gsap="hero-phone"],
+  [data-gsap="hero-badge"],
+  [data-gsap="heading"],
+  [data-gsap="stagger-item"] {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
